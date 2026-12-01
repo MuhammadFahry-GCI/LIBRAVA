@@ -17,7 +17,7 @@
 <section class="panel">
     <div class="panel-heading"><div><span class="eyebrow">SEDANG DALAM GENGGAMANMU</span><h2>Buku yang sedang dipinjam</h2></div><a class="text-link" href="{{ route('loans.history') }}">Semua riwayat <span>→</span></a></div>
     @forelse ($activeLoans as $loan)
-        <div class="member-loan-row"><span class="mini-cover cover-{{ $loop->index % 4 }}">L</span><span class="popular-copy"><strong>{{ $loan->book->title }}</strong><small>{{ $loan->book->author }}</small></span><span class="due-date"><small>Batas pengembalian</small><strong>{{ $loan->due_date->format('d M Y') }}</strong></span><span class="status {{ $loan->due_date->isPast() && ! $loan->due_date->isToday() ? 'status-danger' : 'status-active' }}">{{ $loan->due_date->isPast() && ! $loan->due_date->isToday() ? 'Terlambat' : 'Dipinjam' }}</span></div>
+        <div class="member-loan-row"><img class="mini-cover mini-logo" src="{{ asset('images/librava-icon.png') }}" alt="Logo LIBRAVA"><span class="popular-copy"><strong>{{ $loan->book->title }}</strong><small>{{ $loan->book->author }}</small></span><span class="due-date"><small>Batas pengembalian</small><strong>{{ $loan->due_date->format('d M Y') }}</strong></span><span class="status {{ $loan->due_date->isPast() && ! $loan->due_date->isToday() ? 'status-danger' : 'status-active' }}">{{ $loan->due_date->isPast() && ! $loan->due_date->isToday() ? 'Terlambat' : 'Dipinjam' }}</span></div>
     @empty
         <div class="empty-state"><span>✦</span><strong>Belum ada buku yang dipinjam</strong><p>Temukan bacaan baru dari koleksi LIBRAVA.</p><a class="button button-outline" href="{{ route('catalog') }}">Lihat katalog</a></div>
     @endforelse

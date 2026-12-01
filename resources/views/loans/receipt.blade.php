@@ -8,9 +8,9 @@
     <div class="row-actions"><a class="button button-outline" href="{{ url()->previous() }}">← Kembali</a><button class="button button-primary" type="button" onclick="window.print()">Cetak bukti <span>↗</span></button></div>
 </section>
 <article class="receipt-card">
-    <header class="receipt-head"><a class="brand" href="{{ route('catalog') }}"><span class="brand-mark">L</span><strong>LIBRAVA</strong></a><span class="receipt-label">BUKTI TRANSAKSI</span></header>
+    <header class="receipt-head"><a class="brand" href="{{ route('catalog') }}"><img class="brand-mark" src="{{ asset('images/librava-icon.png') }}" alt="Logo LIBRAVA"><strong>LIBRAVA</strong></a><span class="receipt-label">BUKTI TRANSAKSI</span></header>
     <div class="receipt-intro"><span class="eyebrow">PERPUSTAKAAN LIBRAVA</span><h2>{{ $loan->status === 'returned' ? 'Bukti pengembalian buku' : 'Bukti peminjaman buku' }}</h2><p>Nomor transaksi <strong>#LIB-{{ str_pad((string) $loan->id, 5, '0', STR_PAD_LEFT) }}</strong></p></div>
-    <div class="receipt-book"><span class="mini-cover cover-{{ $loan->book_id % 4 }}">L</span><div><span class="eyebrow">JUDUL BUKU</span><h3>{{ $loan->book->title }}</h3><p>{{ $loan->book->author }}@if($loan->book->publisher) · {{ $loan->book->publisher }}@endif</p></div></div>
+    <div class="receipt-book"><img class="mini-cover mini-logo" src="{{ asset('images/librava-icon.png') }}" alt="Logo LIBRAVA"><div><span class="eyebrow">JUDUL BUKU</span><h3>{{ $loan->book->title }}</h3><p>{{ $loan->book->author }}@if($loan->book->publisher) · {{ $loan->book->publisher }}@endif</p></div></div>
     <div class="receipt-details">
         <div><small>Nama anggota</small><strong>{{ $loan->member->name }}</strong></div>
         <div><small>NIM / Username</small><strong>{{ $loan->member->nim ?: $loan->member->username }}</strong></div>

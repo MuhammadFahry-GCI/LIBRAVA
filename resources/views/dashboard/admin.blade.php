@@ -30,7 +30,7 @@
         <div class="panel-heading"><div><span class="eyebrow">KOLEKSI PILIHAN</span><h2>Sering dipinjam</h2></div></div>
         <div class="popular-list">
             @forelse ($popularBooks as $book)
-                <div class="popular-item"><span class="mini-cover cover-{{ $loop->index % 4 }}">L</span><span class="popular-copy"><strong>{{ $book->title }}</strong><small>{{ $book->author }}</small></span><span class="popular-count">{{ $book->loans_count }}</span></div>
+                <div class="popular-item"><img class="mini-cover mini-logo" src="{{ asset('images/librava-icon.png') }}" alt="Logo LIBRAVA"><span class="popular-copy"><strong>{{ $book->title }}</strong><small>{{ $book->author }}</small></span><span class="popular-count">{{ $book->loans_count }}</span></div>
             @empty
                 <div class="empty-state"><p>Data buku akan tampil setelah koleksi ditambahkan.</p></div>
             @endforelse

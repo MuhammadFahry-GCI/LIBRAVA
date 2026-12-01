@@ -12,7 +12,7 @@
         <div class="login-orbit orbit-one"></div><div class="login-orbit orbit-two"></div>
     </div>
     <div class="login-panel">
-        <a class="brand login-brand" href="{{ route('catalog') }}"><span class="brand-mark">L</span><strong>LIBRAVA</strong></a>
+        <a class="brand login-brand" href="{{ route('catalog') }}"><img class="brand-mark" src="{{ asset('images/librava-icon.png') }}" alt="Logo LIBRAVA"><strong>LIBRAVA</strong></a>
         <div class="login-heading"><span class="eyebrow">AKUN PERPUSTAKAAN</span><h2>Senang melihatmu lagi</h2><p>Gunakan username atau NIM untuk melanjutkan.</p></div>
         <form class="form-stack" method="POST" action="{{ route('login.store') }}">
             @csrf
